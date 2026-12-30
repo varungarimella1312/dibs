@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { BottomNav } from "@/components/bottom-nav";
 import { createClient } from "@/lib/supabase/server";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 async function BottomNavWithAuth() {
+  await connection();
   let isSignedIn = false;
 
   if (

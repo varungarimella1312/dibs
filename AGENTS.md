@@ -30,10 +30,10 @@ A new agent: read this file and the current layer file, run `git status`, then c
 
 ## Status
 - Layer: 00 (docs/layer-00-skeleton.md)
-- Done: step 1 (git init, Next.js 16.5.3 scaffolded and moved to root, package renamed to dibs)
-- Next: step 2
+- Done: step 1 (scaffolded Next.js 16.5.3); step 2 (added @supabase/supabase-js & @supabase/ssr, clients & proxy.ts session refresh)
+- Next: step 3
 - Blockers: none
-- Decisions: none beyond the above
+- Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
 <!-- BEGIN:nextjs-agent-rules -->
 

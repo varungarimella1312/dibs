@@ -1,8 +1,13 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { GoogleSignInButton } from "@/features/auth/google-sign-in-button";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+async function LoginContent({
+  searchParams,
+}: {
+  searchParams: PageProps<"/login">["searchParams"];
+}) {
   const params = await searchParams;
   const error = typeof params.error === "string" ? params.error : undefined;
   const next = typeof params.next === "string" ? params.next : undefined;
@@ -23,14 +28,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   }
 
   return (
-    <section className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Sign in with Google to view your family wishlists.
-        </p>
-      </div>
-
+    <>
       {error ? (
         <p
           role="alert"
@@ -43,6 +41,23 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       ) : null}
 
       <GoogleSignInButton next={next} />
+    </>
+  );
+}
+
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
+  return (
+    <section className="space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          Sign in with Google to view your family wishlists.
+        </p>
+      </div>
+
+      <Suspense fallback={<GoogleSignInButton />}>
+        <LoginContent searchParams={searchParams} />
+      </Suspense>
     </section>
   );
 }

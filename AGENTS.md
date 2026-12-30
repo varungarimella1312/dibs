@@ -29,10 +29,10 @@ The session may end without warning. After EACH step, not at the end:
 A new agent: read this file and the current layer file, run `git status`, then continue from "Next". Do not redo ticked steps.
 
 ## Status
-- Layer: 01 (docs/layer-01-auth.md) — in progress
-- Done: steps 1–4 (Google sign-in, /login, /auth/callback, sign out, route gating)
-- Next: step 5 (run lint and build)
-- Blockers: none
+- Layer: 01 (docs/layer-01-auth.md) — code complete, build blocked by env
+- Done: steps 1–4; wrapped dynamic auth/searchParams in Suspense; lint + tsc pass
+- Next: run `npm run build` outside restricted loopback env and tick step 5
+- Blockers: `next build` Turbopack IPC fails with `connect EPERM 127.0.0.1` on Node 24.14.1
 - Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
 <!-- BEGIN:nextjs-agent-rules -->

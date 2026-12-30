@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import { BottomNav } from "@/components/bottom-nav";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   description: "Family wishlist web app",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+async function BottomNavWithAuth() {
   let isSignedIn = false;
 
   if (
@@ -31,6 +32,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     isSignedIn = Boolean(data?.claims?.sub);
   }
 
+  return <BottomNav isSignedIn={isSignedIn} />;
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -40,7 +45,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-6 pb-24">
           {children}
         </main>
-        <BottomNav isSignedIn={isSignedIn} />
+        <Suspense fallback={<BottomNav isSignedIn={false} />}>
+          <BottomNavWithAuth />
+        </Suspense>
       </body>
     </html>
   );

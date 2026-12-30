@@ -7,7 +7,7 @@ Goal: an empty app that runs, connects to Supabase, and has the folder structure
 - [x] 2. Add `@supabase/supabase-js` and `@supabase/ssr`. Create browser and server clients in `src/lib/supabase/`, plus session refresh as current Supabase and Next.js docs describe.
 - [x] 3. Add `.env.example` with the Supabase URL and publishable key names. Ensure `.env.local` is gitignored.
 - [x] 4. Placeholder pages: `/`, `/login`, `/my-list`, `/family`. Shared layout with a bottom nav.
-- [ ] 5. Folders: `src/components/`, `src/features/`, `supabase/migrations/` (with .gitkeep).
+- [x] 5. Folders: `src/components/`, `src/features/`, `supabase/migrations/` (with .gitkeep).
 - [ ] 6. Run lint and build; fix errors. Add setup and run commands to README.md.
 
 ## Done when

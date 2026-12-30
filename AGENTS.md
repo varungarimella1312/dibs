@@ -30,8 +30,8 @@ A new agent: read this file and the current layer file, run `git status`, then c
 
 ## Status
 - Layer: 01 (docs/layer-01-auth.md) — in progress
-- Done: steps 1–3 (Google sign-in, /login, /auth/callback, sign out)
-- Next: step 4 (route gating in src/lib/supabase/proxy.ts)
+- Done: steps 1–4 (Google sign-in, /login, /auth/callback, sign out, route gating)
+- Next: step 5 (run lint and build)
 - Blockers: none
 - Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 

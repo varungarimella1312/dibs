@@ -29,9 +29,9 @@ The session may end without warning. After EACH step, not at the end:
 A new agent: read this file and the current layer file, run `git status`, then continue from "Next". Do not redo ticked steps.
 
 ## Status
-- Layer: 00 (docs/layer-00-skeleton.md) — done
-- Done: steps 1–6 (skeleton complete; lint and build pass)
-- Next: layer 01 spec (docs/layer-01-*.md)
+- Layer: 01 (docs/layer-01-auth.md) — in progress
+- Done: step 1 (Google sign-in button and /login)
+- Next: step 2 (/auth/callback route handler)
 - Blockers: none
 - Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 

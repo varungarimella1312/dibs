@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BottomNav } from "@/components/bottom-nav";
+import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,7 +19,18 @@ export const metadata: Metadata = {
   description: "Family wishlist web app",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  let isSignedIn = false;
+
+  if (
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getClaims();
+    isSignedIn = Boolean(data?.claims?.sub);
+  }
+
   return (
     <html
       lang="en"
@@ -28,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-6 pb-24">
           {children}
         </main>
-        <BottomNav />
+        <BottomNav isSignedIn={isSignedIn} />
       </body>
     </html>
   );

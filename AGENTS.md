@@ -30,8 +30,8 @@ A new agent: read this file and the current layer file, run `git status`, then c
 
 ## Status
 - Layer: 01 (docs/layer-01-auth.md) — in progress
-- Done: step 1 (Google sign-in button and /login)
-- Next: step 2 (/auth/callback route handler)
+- Done: steps 1–2 (Google sign-in, /login, /auth/callback)
+- Next: step 3 (sign out server action and button)
 - Blockers: none
 - Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 

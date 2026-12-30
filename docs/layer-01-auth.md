@@ -4,7 +4,7 @@ Goal: Google sign-in with Supabase Auth, `/auth/callback`, sign out, and route g
 
 ## Steps
 - [x] 1. Add Google sign-in button and update `/login` (reads `?error` and optional `?next`).
-- [ ] 2. Add `/auth/callback` route handler to exchange OAuth code for a session.
+- [x] 2. Add `/auth/callback` route handler to exchange OAuth code for a session.
 - [ ] 3. Add sign out server action and button (shown in bottom nav when signed in).
 - [ ] 4. Gate routes in `src/lib/supabase/proxy.ts` so signed-out users can only see `/` and `/login` (plus `/auth/callback`).
 - [ ] 5. Run `npm run lint` and `npm run build`; fix any errors.

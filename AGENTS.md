@@ -29,9 +29,9 @@ The session may end without warning. After EACH step, not at the end:
 A new agent: read this file and the current layer file, run `git status`, then continue from "Next". Do not redo ticked steps.
 
 ## Status
-- Layer: 00 (docs/layer-00-skeleton.md)
-- Done: steps 1–5 (scaffold, Supabase clients & proxy.ts, .env.example, pages & nav, folders)
-- Next: step 6
+- Layer: 00 (docs/layer-00-skeleton.md) — done
+- Done: steps 1–6 (skeleton complete; lint and build pass)
+- Next: layer 01 spec (docs/layer-01-*.md)
 - Blockers: none
 - Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 

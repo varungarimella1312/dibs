@@ -8,7 +8,7 @@ Goal: an empty app that runs, connects to Supabase, and has the folder structure
 - [x] 3. Add `.env.example` with the Supabase URL and publishable key names. Ensure `.env.local` is gitignored.
 - [x] 4. Placeholder pages: `/`, `/login`, `/my-list`, `/family`. Shared layout with a bottom nav.
 - [x] 5. Folders: `src/components/`, `src/features/`, `supabase/migrations/` (with .gitkeep).
-- [ ] 6. Run lint and build; fix errors. Add setup and run commands to README.md.
+- [x] 6. Run lint and build; fix errors. Add setup and run commands to README.md.
 
 ## Done when
 `npm run dev` shows all four pages at phone width, and lint and build pass.

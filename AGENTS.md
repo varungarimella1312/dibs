@@ -30,8 +30,8 @@ A new agent: read this file and the current layer file, run `git status`, then c
 
 ## Status
 - Layer: 00 (docs/layer-00-skeleton.md)
-- Done: steps 1–3 (scaffold, Supabase clients & proxy.ts, .env.example & .gitignore)
-- Next: step 4
+- Done: steps 1–4 (scaffold, Supabase clients & proxy.ts, .env.example, placeholder pages & bottom nav)
+- Next: step 5
 - Blockers: none
 - Decisions: using Next.js 16 proxy.ts, getClaims(), and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
